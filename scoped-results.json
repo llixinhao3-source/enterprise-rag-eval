@@ -1,0 +1,146 @@
+{
+  "offline": {
+    "correct": {
+      "baseline": 4,
+      "scoped": 8
+    },
+    "cases": [
+      {
+        "team": "hr",
+        "date": "2025-12-31",
+        "question": "培训申请提交给谁",
+        "gold": "hr-old",
+        "baseline": "hr-old",
+        "scoped": "hr-old"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "培训申请提交给谁",
+        "gold": "hr-new",
+        "baseline": "hr-old",
+        "scoped": "hr-new"
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "培训申请提交给谁",
+        "gold": "it-course",
+        "baseline": "hr-old",
+        "scoped": "it-course"
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "设备借用如何登记",
+        "gold": "it-device",
+        "baseline": "it-device",
+        "scoped": "it-device"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "怎么预订会议室",
+        "gold": "hr-room",
+        "baseline": "hr-room",
+        "scoped": "hr-room"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "设备借用如何登记",
+        "gold": null,
+        "baseline": "it-device",
+        "scoped": null
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "怎么预订会议室",
+        "gold": null,
+        "baseline": "hr-room",
+        "scoped": null
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "培训申请费用上限多少",
+        "gold": null,
+        "baseline": null,
+        "scoped": null
+      }
+    ]
+  },
+  "bge-zh": {
+    "correct": {
+      "baseline": 3,
+      "scoped": 7
+    },
+    "cases": [
+      {
+        "team": "hr",
+        "date": "2025-12-31",
+        "question": "培训申请提交给谁",
+        "gold": "hr-old",
+        "baseline": null,
+        "scoped": "hr-old"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "培训申请提交给谁",
+        "gold": "hr-new",
+        "baseline": null,
+        "scoped": "hr-new"
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "培训申请提交给谁",
+        "gold": "it-course",
+        "baseline": null,
+        "scoped": "it-course"
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "设备借用如何登记",
+        "gold": "it-device",
+        "baseline": "it-device",
+        "scoped": "it-device"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "怎么预订会议室",
+        "gold": "hr-room",
+        "baseline": "hr-room",
+        "scoped": "hr-room"
+      },
+      {
+        "team": "hr",
+        "date": "2026-01-01",
+        "question": "设备借用如何登记",
+        "gold": null,
+        "baseline": "it-device",
+        "scoped": null
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "怎么预订会议室",
+        "gold": null,
+        "baseline": "hr-room",
+        "scoped": null
+      },
+      {
+        "team": "it",
+        "date": "2026-01-01",
+        "question": "培训申请费用上限多少",
+        "gold": null,
+        "baseline": null,
+        "scoped": "it-course"
+      }
+    ]
+  }
+}
