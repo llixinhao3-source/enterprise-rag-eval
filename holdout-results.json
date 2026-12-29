@@ -1,0 +1,89 @@
+{
+  "metrics": {
+    "bm25": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    },
+    "vector": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    },
+    "fusion": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    },
+    "rerank": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "cases": [
+    {
+      "query": "HTTP 204 请求成功",
+      "gold": "9110#15.3.5",
+      "selected": "9110#15.3.5",
+      "correct": true
+    },
+    {
+      "query": "找不到目标资源 404",
+      "gold": "9110#15.5.5",
+      "selected": "9110#15.5.5",
+      "correct": true
+    },
+    {
+      "query": "JSON 对象成员名称可以重复吗",
+      "gold": "8259#4",
+      "selected": "8259#4",
+      "correct": true
+    },
+    {
+      "query": "GET 请求的用途",
+      "gold": "9110#9.3.1",
+      "selected": "9110#9.3.1",
+      "correct": true
+    },
+    {
+      "query": "JSON 里能放 null 吗",
+      "gold": "8259#3",
+      "selected": "8259#3",
+      "correct": true
+    },
+    {
+      "query": "数组的每项必须一样吗",
+      "gold": "8259#5",
+      "selected": null,
+      "correct": false
+    },
+    {
+      "query": "HTTP 403",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    },
+    {
+      "query": "HTTP 超时重试",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    },
+    {
+      "query": "JSON 文件价格",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    },
+    {
+      "query": "天气预报",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    }
+  ],
+  "rejected": 4,
+  "negatives": 4,
+  "mean_ms": 257.3522000020603
+}

@@ -1,0 +1,4 @@
+{
+  "bge-zh": {"min_score": 0.32, "min_gap": 0.05, "match_numbers": true},
+  "default": {"min_score": 0.32, "min_gap": 0, "match_numbers": false}
+}

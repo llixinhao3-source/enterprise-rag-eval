@@ -27,7 +27,10 @@ def local(endpoint, **data):
         return json.load(r)
 
 
-def embed(text, model):
+def embed(text, model, query=False):
+    if model == "bge-zh":
+        from semantic import encode
+        return encode(text, query)
     if model:
         return local("embed", model=model, input=text)["embeddings"][0]
     v = [0.] * 2048
@@ -76,7 +79,7 @@ class Index:
             return {key: [] for key in ("bm25", "vector", "fusion", "rerank")}
         db = self.db
         model = db.execute("SELECT model FROM config").fetchone()[0]
-        vec = sqlite_vec.serialize_float32(embed(query, model))
+        vec = sqlite_vec.serialize_float32(embed(query, model, query=True))
         lexical = [r[0] for r in db.execute(
             "SELECT rowid FROM words WHERE words MATCH ? ORDER BY rank,rowid LIMIT 20",
             (" OR ".join(sorted(tokens)),))]
@@ -98,8 +101,20 @@ class Index:
 
         fused = sorted(scores, key=scores.get, reverse=True)
         ranked = sorted(fused, key=relevance, reverse=True)
-        return {mode: [dict(records[k], confidence=round(relevance(k), 5)) for k in keys]
+        return {mode: [dict(records[k], numbers_match=set(re.findall(r"[0-9]+",query)).issubset(re.findall(r"[0-9]+",records[k]["text"])), confidence=round(relevance(k), 5)) for k in keys]
                 for mode, keys in dict(bm25=lexical, vector=vector, fusion=fused, rerank=ranked).items()}
+
+
+def select(hits, model):
+    policies = json.loads(Path(__file__).with_name("business").joinpath("acceptance.json").read_text())
+    policy = policies.get(model, policies["default"])
+    if not hits or hits[0]["confidence"] < policy["min_score"]:
+        return None
+    if len(hits)>1 and hits[0]["confidence"]-hits[1]["confidence"] < policy["min_gap"]:
+        return None
+    if policy["match_numbers"] and not hits[0]["numbers_match"]:
+        return None
+    return hits[0]["id"]
 
 
 def evaluate(index, cases):
@@ -120,8 +135,8 @@ def evaluate(index, cases):
                              mrr=sum(1/r if r else 0 for r in ranks)/len(ranks))
     details = []
     for q, gold, results in runs:
-        top = results["rerank"][:1]
-        chosen = top[0]["id"] if top and top[0]["confidence"] >= .32 else None
+        top = results["rerank"]
+        chosen = select(top, index.db.execute("SELECT model FROM config").fetchone()[0])
         details.append(dict(query=q, gold=gold, selected=chosen, correct=chosen==gold))
     negatives = [x for x in details if x["gold"] is None]
     return dict(metrics=metrics, cases=details,
@@ -147,7 +162,7 @@ if __name__ == "__main__":
         if not args.value:
             p.error("Provide a question")
         hits = index.search(args.value)["rerank"]
-        if not hits or hits[0]["confidence"] < .32:
+        if select(hits,index.db.execute("SELECT model FROM config").fetchone()[0]) is None:
             print("证据不足")
         else:
             doc = hits[0]

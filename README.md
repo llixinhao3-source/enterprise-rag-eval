@@ -1,6 +1,34 @@
 ![Retrieval Lab](cover.svg)
 
-# 通用文档检索与评测 · Hybrid RAG
+# 有证据再回答 · Semantic RAG
+
+用户问 HTTP 500，库中只有 404 和 204。即使语义接近，也不应引用错误编号。检索和 [业务验收策略](business/acceptance.json) 分开维护。每组结果均保留错误样例。
+
+| 方案 | 正例正确返回 | 负例正确拒答 |
+|---|---:|---:|
+| [字词向量基线](results.json) | 8/10 | 4/4 |
+| [真实 BGE，旧阈值](semantic-raw.json) | 9/10 | 2/4 |
+| [BGE 加编号与分差检查](semantic-results.json) | 9/10 | 4/4 |
+| [新题复测](holdout-results.json) | 5/6 | 4/4 |
+
+第一组题用于调试。新题与原题共享六段语料，仅作回归。“找不到网页”和“数组的每项必须一样吗”仍被误拒。评测对象是证据选择和拒答，不代表生成答案准确率。
+
+### 复现本地语义检索
+
+准备 [BAAI/bge-small-zh-v1.5](https://modelscope.cn/models/BAAI/bge-small-zh-v1.5) 的本地 safetensors、配置和分词文件。仅加载本地文件。Python 3.12 需支持 SQLite 扩展。
+
+```sh
+python -m pip install -r semantic-requirements.txt
+export BGE_DIR=/path/to/bge-small-zh-v1.5
+python rag.py build --embed bge-zh --db semantic.db
+python rag.py ask "HTTP 500" --db semantic.db
+python rag.py eval --db semantic.db
+python rag.py eval business/holdout.json --db semantic.db
+```
+
+[编码器](semantic.py) 给查询加中文检索指令，使用归一化 CLS 向量，最长 512 tokens。候选按原混合流程重排，BGE 额外要求首两名分差至少 0.05，问题里的数字必须出现在证据中。更换业务时用独立数据校准并复测，避免把价格或年份误当编号。下方为原始基线。
+
+## 通用文档检索与评测 · Hybrid RAG
 
 [引擎](rag.py) · [公开语料](docs.json) · [评测问题](cases.json) · [逐题结果](results.json)
 

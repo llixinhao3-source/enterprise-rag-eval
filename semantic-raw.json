@@ -1,0 +1,113 @@
+{
+  "metrics": {
+    "bm25": {
+      "hit1": 0.9,
+      "recall3": 0.9,
+      "mrr": 0.9
+    },
+    "vector": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    },
+    "fusion": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    },
+    "rerank": {
+      "hit1": 1.0,
+      "recall3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "cases": [
+    {
+      "query": "找不到网页",
+      "gold": "9110#15.5.5",
+      "selected": null,
+      "correct": false
+    },
+    {
+      "query": "HTTP 500",
+      "gold": null,
+      "selected": "9110#15.3.5",
+      "correct": false
+    },
+    {
+      "query": "数组可以混用不同类型吗",
+      "gold": "8259#5",
+      "selected": "8259#5",
+      "correct": true
+    },
+    {
+      "query": "JSON 字符串",
+      "gold": "8259#3",
+      "selected": "8259#3",
+      "correct": true
+    },
+    {
+      "query": "对象名称",
+      "gold": "8259#4",
+      "selected": "8259#4",
+      "correct": true
+    },
+    {
+      "query": "数组类型",
+      "gold": "8259#5",
+      "selected": "8259#5",
+      "correct": true
+    },
+    {
+      "query": "GET",
+      "gold": "9110#9.3.1",
+      "selected": "9110#9.3.1",
+      "correct": true
+    },
+    {
+      "query": "HTTP 404",
+      "gold": "9110#15.5.5",
+      "selected": "9110#15.5.5",
+      "correct": true
+    },
+    {
+      "query": "204",
+      "gold": "9110#15.3.5",
+      "selected": "9110#15.3.5",
+      "correct": true
+    },
+    {
+      "query": "资源不存在",
+      "gold": "9110#15.5.5",
+      "selected": "9110#15.5.5",
+      "correct": true
+    },
+    {
+      "query": "没有响应内容",
+      "gold": "9110#15.3.5",
+      "selected": "9110#15.3.5",
+      "correct": true
+    },
+    {
+      "query": "咖啡产地",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    },
+    {
+      "query": "航班时刻",
+      "gold": null,
+      "selected": null,
+      "correct": true
+    },
+    {
+      "query": "HTTP 价格",
+      "gold": null,
+      "selected": "9110#9.3.1",
+      "correct": false
+    }
+  ],
+  "rejected": 2,
+  "negatives": 4,
+  "mean_ms": 272.08901493161517
+}
