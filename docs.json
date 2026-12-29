@@ -1,0 +1,32 @@
+[
+  {
+    "id": "8259#3",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-3",
+    "text": "JSON 值可以是对象、数组、数字、字符串、true、false 或 null。"
+  },
+  {
+    "id": "8259#4",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-4",
+    "text": "JSON 对象的成员名称应当唯一。"
+  },
+  {
+    "id": "8259#5",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-5",
+    "text": "JSON 数组的元素不必属于相同类型。"
+  },
+  {
+    "id": "9110#9.3.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1",
+    "text": "HTTP GET 请求传输目标资源当前选定的表示。"
+  },
+  {
+    "id": "9110#15.5.5",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5",
+    "text": "HTTP 404 表示未找到目标资源的当前表示，或服务器不愿透露它是否存在。"
+  },
+  {
+    "id": "9110#15.3.5",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5",
+    "text": "HTTP 204 表示请求已成功处理，没有附加响应内容。"
+  }
+]
