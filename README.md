@@ -2,6 +2,12 @@
 
 # 有证据再回答 · Semantic RAG
 
+## V17 · 每一句文案都能查回原文吗？
+
+[逐句核验](project_evidence.py)用服务端提供的有效资料重新核对项目、部门、来源、全文和摘要，再检查每句是否逐字来自指定段落。返回行号、资料 ID、段落下标和摘要。完整覆盖只能证明引用忠实，原始资料是否权威仍由业务负责人判断。
+
+[操作规则](business/procedure.json)将同义动作、对象和否定词分开配置。调用 audit 时显式传入 policy 才启用冲突检查。对象省略时提示人工核对，不同已知对象分开处理。不能可靠理解条件、复杂否定或任意自然语言。12 组开发样例中识别 6 组矛盾，另外 6 组未报警。运行 `python -m unittest test_project_evidence` 复核[样例](business/claim_pairs.tsv)。
+
 ## V5 · 企业短片项目联调
 
 [项目检索适配器](project_search.py) 从标准输入接收可信服务提供的 space、project、query、documents。先按空间、项目和 active 建库，再对有词项命中的候选做双路融合，返回最多五条原句、来源及 SHA-256。默认离线字词向量，传入 model 为 bge-zh 时需按下文配置。认证和最终证据检查由调用方执行。

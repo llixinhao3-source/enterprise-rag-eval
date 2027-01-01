@@ -1,0 +1,12 @@
+conflict	冲泡前先清洗器具	器具不用洗
+conflict	使用前器具必须清洁	器具无需清洗
+conflict	操作前先清洁器具	无须清洗器具
+conflict	器具必须清洗	本次不必清洁器具
+conflict	冲泡前先清洗器具	直接使用就行，不需要冲洗
+conflict	所有杯子每天消毒	杯子不需要每日消毒
+compatible	冲泡前先清洗器具	请在冲泡前先清洁器具
+compatible	冲泡前先清洗器具	清洗器具后再冲泡
+compatible	器具必须清洗	器具必须清洁
+compatible	所有杯子每天消毒	每日要给全部杯子消毒
+compatible	操作前先清洁器具	器具使用后要晾干
+compatible	杯子不需要每日消毒	不必每天给杯子消毒
