@@ -1,0 +1,12 @@
+entailment	进场前必须出示通行证	入场前需要出示通行证
+neutral	一号库每天巡检	二号库每周巡检
+contradiction	装车前必须称重	装车前禁止称重
+neutral	周五需要归档发票	周四不用归档发票
+entailment	禁止在操作间饮食	不得在操作间饮食
+contradiction	离开前需关掉照明灯	离开前不需要关掉照明灯
+entailment	只有完成登记才能入场	入场的前提是完成登记
+neutral	报销差旅费须提交车票	报销餐费须提交发票
+contradiction	夜间严禁开启侧门	夜间必须开启侧门
+neutral	库存低于二十箱时要补货	库存三十箱时不用补货
+contradiction	访客必须有人陪同	访客可以单独进入
+entailment	外借图书无需缴纳押金	外借图书不必缴纳押金

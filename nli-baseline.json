@@ -1,0 +1,133 @@
+{
+  "training": 384,
+  "total": 18,
+  "correct": 10,
+  "cases": [
+    {
+      "expected": "contradiction",
+      "premise": "配送前需要核验运单",
+      "hypothesis": "配送前无需核验运单",
+      "predicted": "contradiction",
+      "score": 0.9804
+    },
+    {
+      "expected": "entailment",
+      "premise": "每次出库都必须核验批号",
+      "hypothesis": "每次出库需要核验批号",
+      "predicted": "entailment",
+      "score": 0.9227
+    },
+    {
+      "expected": "neutral",
+      "premise": "发货前必须检查封条",
+      "hypothesis": "发货前必须清点箱数",
+      "predicted": "neutral",
+      "score": 0.63
+    },
+    {
+      "expected": "contradiction",
+      "premise": "每周需要更换滤芯",
+      "hypothesis": "每周不必更换滤芯",
+      "predicted": "contradiction",
+      "score": 0.9557
+    },
+    {
+      "expected": "neutral",
+      "premise": "红色标签需要复核",
+      "hypothesis": "蓝色标签需要复核",
+      "predicted": "entailment",
+      "score": 0.6112
+    },
+    {
+      "expected": "entailment",
+      "premise": "交付前不需要校准探头",
+      "hypothesis": "交付前无需校准探头",
+      "predicted": "entailment",
+      "score": 0.9889
+    },
+    {
+      "expected": "contradiction",
+      "premise": "器具必须清洗",
+      "hypothesis": "器具不用洗",
+      "predicted": "neutral",
+      "score": 0.999
+    },
+    {
+      "expected": "entailment",
+      "premise": "清洗容器之后才允许灌装",
+      "hypothesis": "灌装之前需要清洗容器",
+      "predicted": "neutral",
+      "score": 0.9955
+    },
+    {
+      "expected": "neutral",
+      "premise": "上班前要清洁台面",
+      "hypothesis": "下班后要清洁台面",
+      "predicted": "neutral",
+      "score": 0.7329
+    },
+    {
+      "expected": "contradiction",
+      "premise": "如果外箱破损就必须退回",
+      "hypothesis": "外箱破损时不得退回",
+      "predicted": "contradiction",
+      "score": 0.9651
+    },
+    {
+      "expected": "entailment",
+      "premise": "当日未通过质检的批次必须隔离",
+      "hypothesis": "若今天质检未通过则需隔离该批次",
+      "predicted": "contradiction",
+      "score": 0.5439
+    },
+    {
+      "expected": "neutral",
+      "premise": "冷藏品必须单独运输",
+      "hypothesis": "常温品可以混装",
+      "predicted": "neutral",
+      "score": 1.0
+    },
+    {
+      "expected": "contradiction",
+      "premise": "每次维修都要关闭电源",
+      "hypothesis": "维修时禁止关闭电源",
+      "predicted": "neutral",
+      "score": 0.722
+    },
+    {
+      "expected": "neutral",
+      "premise": "超过十件时需要审批",
+      "hypothesis": "五件时无需审批",
+      "predicted": "contradiction",
+      "score": 0.9999
+    },
+    {
+      "expected": "entailment",
+      "premise": "没有签字就不能放行",
+      "hypothesis": "放行前必须有签字",
+      "predicted": "contradiction",
+      "score": 0.9743
+    },
+    {
+      "expected": "contradiction",
+      "premise": "只允许主管撤销申请",
+      "hypothesis": "普通员工也允许撤销申请",
+      "predicted": "contradiction",
+      "score": 0.9986
+    },
+    {
+      "expected": "neutral",
+      "premise": "所有门店每月盘点",
+      "hypothesis": "总部每天汇总销售额",
+      "predicted": "neutral",
+      "score": 1.0
+    },
+    {
+      "expected": "entailment",
+      "premise": "员工不得私自调价",
+      "hypothesis": "禁止员工擅自更改价格",
+      "predicted": "contradiction",
+      "score": 0.9938
+    }
+  ]
+}

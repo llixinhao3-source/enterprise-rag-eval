@@ -2,6 +2,33 @@
 
 # 有证据再回答 · Semantic RAG
 
+## V18 · 同样答对 15 道开发题，换一组问题呢？
+
+模型判断原文能否支持待核说法，输出支持、矛盾或无法推出。两种方案在 18 条开发题上同分，在另外 12 条手写留出题上表现不同。
+
+| 方案 | 开发题 | 留出题 |
+| --- | ---: | ---: |
+| [冻结 BGE，384 条训练样本](nli-baseline.json) | 10/18 | 未运行 |
+| [冻结 BGE，975 条训练样本](nli-results.json) | 15/18 | 4/12 |
+| [mDeBERTa 多语种推理，量化 ONNX](multilingual-results.json) | 15/18 | 11/12 |
+
+mDeBERTa 仍将「报销差旅费须提交车票」误判为能推出「报销餐费须提交发票」。开发题中还漏掉了主管和普通员工的权限差异。不能让分数代替授权、原文核对或审批。留出题由项目作者编写，训练前已[固定内容](holdout-nli.sha256)，没有使用外部业务数据。样本量不足以推断生产准确率。
+
+[轻量训练](procedure_nli.py)将两句话共同编码，拼接首位向量、分段均值及差值，用合成样本训练两层分类头。扩展训练加入禁止、条件和时间变化，训练规则在[业务配置](business/nli.json)。softmax 分数未经校准。开发数据和留出数据均公开，后续调整需另备新验收集。
+
+按下文准备 BGE 和 semantic-requirements.txt。多语种方案只读本地文件，按 SHA-256 检查量化权重和分词器。两种方案可独立运行，使用 Python 3.12。
+
+```bash
+BGE_DIR=/path/to/bge python procedure_nli.py --baseline
+BGE_DIR=/path/to/bge python procedure_nli.py
+python -m pip install -r requirements-nli.txt
+hf download MoritzLaurer/mDeBERTa-v3-base-mnli-xnli --revision 8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c --include tokenizer.json onnx/model_quantized.onnx --local-dir /tmp/nli
+python multilingual_nli.py /tmp/nli
+python multilingual_nli.py /tmp/nli 交接前必须清洁器具 交接前不用清洁器具
+```
+
+普通 CI 复核留出题、分组与统计，不下载模型。原始输出来自本地 CPU 实验。
+
 ## V17 · 每一句文案都能查回原文吗？
 
 [逐句核验](project_evidence.py)用服务端提供的有效资料重新核对项目、部门、来源、全文和摘要，再检查每句是否逐字来自指定段落。返回行号、资料 ID、段落下标和摘要。完整覆盖只能证明引用忠实，原始资料是否权威仍由业务负责人判断。
