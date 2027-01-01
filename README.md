@@ -2,6 +2,26 @@
 
 # 有证据再回答 · Semantic RAG
 
+## V3 · 加上重排，第一条证据更准了吗？
+
+从 [BEIR SciFact](https://github.com/beir-cellar/beir) 的 5,183 篇英文文献中检索。按数字 ID 升序取测试集前 100 条有正标注的查询。SQLite FTS5 Porter BM25 召回前五条，再用 [MS MARCO MiniLM](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2) 联合编码查询和候选，按单个 logit 排序，最长 256 tokens。
+
+| 排序 | 首条命中 | 前五命中 | MRR@5 |
+|---|---:|---:|---:|
+| BM25 | 61/100 | 83/100 | 0.70417 |
+| Cross-Encoder | 61/100 | 83/100 | 0.69950 |
+
+[逐题排名与模型摘要](benchmark-results.json)显示，重排救回 8 题，同时让 8 题掉出首位。另有 17 题的前五条都缺少标注证据，同集合重排无法补回。保留原有中文制度默认策略，优先排查召回遗漏。这个子集只评检索，无法推断中文拒答表现或生成答案正确率。
+
+复现需 Python 3.12 和支持 FTS5 的 SQLite。模型、文献与问题原文留在本地。常规 CI 只复算排名指标。
+
+```sh
+pip install -r semantic-requirements.txt
+curl -fL https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip -o /tmp/scifact.zip
+hf download cross-encoder/ms-marco-MiniLM-L-6-v2 --revision 233902d25c440f23af6f7d6e94d2946bac0bee0a --include '*.json' vocab.txt model.safetensors --local-dir /tmp/minilm
+python benchmark.py /tmp/scifact.zip /tmp/minilm
+```
+
 ## V2 · 找到相关制度，还能回答这个问题吗？
 
 员工问「培训申请费用上限多少」，检索返回「培训申请提交给技术教练」。原 BGE 排序通过相似度阈值，但该段没有金额。新的[证据核验入口](evidence_gate.py)在部门和生效日过滤、BM25 与向量融合、重排后，要求主题与目标字段出现在同一句中，检查数值、单位和冲突。通过时只返回原句与出处，拒答时给出原因码。
