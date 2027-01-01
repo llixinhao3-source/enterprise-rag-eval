@@ -2,6 +2,32 @@
 
 # 有证据再回答 · Semantic RAG
 
+## V4 · 业务人员查到条款后，能回到原文吗？
+
+例题「外包设计没签合同版权属于谁」。[业务词表与角色配置](business/access.json)把口语补充为法律术语。检索返回最多五条原文、条号、官方链接和文本 SHA-256，方便复核。仅提供候选证据，不给法律意见。需在上层完成身份认证，以可信角色创建 Library。限定资料集后才建立独立内存索引。公开法律用来模拟分组权限，两份原文均可公开读取。这里没有接入企业账号系统。
+
+[个人信息保护法](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm)和[著作权法](https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm)共 141 条。按网页快照收录，未做法规时效跟踪。使用相同的 [24 道开发题](business/law-cases.json)，每题指定一个目标条款。
+
+| 检索 | 第一条命中 | 前五条命中 |
+|---|---:|---:|
+| BM25 | 17 | 22 |
+| BGE 中文向量 | 16 | 23 |
+| 双路 RRF 融合 | 20 | 23 |
+| 词表扩展后双路融合 | 22 | 24 |
+
+[真实 BGE 逐题排名](articles-bge-zh.json) · [离线字词对照](articles-offline.json)。词表针对这组业务用语编写，未验证陌生问法、拒答率或真实部门授权。下方英文基准与本轮不共用题目。
+
+```sh
+pip install -r requirements.txt
+python citations.py --query '外包设计没签合同版权属于谁'
+python -m unittest test_citations
+pip install -r semantic-requirements.txt
+hf download BAAI/bge-small-zh-v1.5 --include '*.json' vocab.txt model.safetensors --local-dir /tmp/bge
+BGE_DIR=/tmp/bge python citations.py --bge
+```
+
+更新快照时把两份官方 HTML 按 URL 原文件名保存在同一目录，再执行 `python law_snapshot.py 目录`。发布前核对条号与版本并重跑两种评测。
+
 ## V3 · 加上重排，第一条证据更准了吗？
 
 从 [BEIR SciFact](https://github.com/beir-cellar/beir) 的 5,183 篇英文文献中检索。按数字 ID 升序取测试集前 100 条有正标注的查询。SQLite FTS5 Porter BM25 召回前五条，再用 [MS MARCO MiniLM](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2) 联合编码查询和候选，按单个 logit 排序，最长 256 tokens。
