@@ -1,0 +1,546 @@
+{
+  "offline": [
+    {
+      "before": {
+        "positive": 5,
+        "correct": 5,
+        "negative": 3,
+        "refused": 3
+      },
+      "after": {
+        "positive": 5,
+        "correct": 5,
+        "negative": 3,
+        "refused": 3
+      },
+      "cases": [
+        {
+          "team": "hr",
+          "day": "2025-12-31",
+          "question": "培训申请提交给谁",
+          "gold": "hr-old",
+          "before": "hr-old",
+          "id": "hr-old",
+          "reason": "supported",
+          "quote": "培训申请提交给部门主管",
+          "url": "mock://hr/hr-old"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "培训申请提交给谁",
+          "gold": "hr-new",
+          "before": "hr-new",
+          "id": "hr-new",
+          "reason": "supported",
+          "quote": "培训申请提交给学习中心",
+          "url": "mock://hr/hr-new"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "培训申请提交给谁",
+          "gold": "it-course",
+          "before": "it-course",
+          "id": "it-course",
+          "reason": "supported",
+          "quote": "培训申请提交给技术教练",
+          "url": "mock://it/it-course"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "设备借用如何登记",
+          "gold": "it-device",
+          "before": "it-device",
+          "id": "it-device",
+          "reason": "supported",
+          "quote": "设备借用请到服务台登记",
+          "url": "mock://it/it-device"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "怎么预订会议室",
+          "gold": "hr-room",
+          "before": "hr-room",
+          "id": "hr-room",
+          "reason": "supported",
+          "quote": "会议室预订通过办公门户办理",
+          "url": "mock://hr/hr-room"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "设备借用如何登记",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "怎么预订会议室",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "培训申请费用上限多少",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        }
+      ]
+    },
+    {
+      "before": {
+        "positive": 6,
+        "correct": 6,
+        "negative": 10,
+        "refused": 4
+      },
+      "after": {
+        "positive": 6,
+        "correct": 6,
+        "negative": 10,
+        "refused": 10
+      },
+      "cases": [
+        {
+          "team": "sales",
+          "day": "2026-03-31",
+          "question": "培训费报销上限是多少",
+          "gold": "sale-cap",
+          "before": "sale-cap",
+          "id": "sale-cap",
+          "reason": "supported",
+          "quote": "培训费报销上限为300元",
+          "url": "mock://sales/sale-cap"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训费报销上限为500元吗",
+          "gold": "sale-updated",
+          "before": "sale-updated",
+          "id": "sale-updated",
+          "reason": "supported",
+          "quote": "培训费报销上限为500元",
+          "url": "mock://sales/sale-updated"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训费报销上限为300元吗",
+          "gold": null,
+          "before": "sale-updated",
+          "id": null,
+          "reason": "number_mismatch"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁",
+          "gold": "sale-how",
+          "before": "sale-how",
+          "id": "sale-how",
+          "reason": "supported",
+          "quote": "培训申请提交给培训组",
+          "url": "mock://sales/sale-how"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "会议室如何预订",
+          "gold": "sale-room",
+          "before": "sale-room",
+          "id": "sale-room",
+          "reason": "supported",
+          "quote": "会议室预订通过办公门户办理",
+          "url": "mock://sales/sale-room"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "会议室预订费用上限是多少",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁，电话多少",
+          "gold": null,
+          "before": "sale-how",
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用期限最长几天",
+          "gold": "equipment",
+          "before": "equipment",
+          "id": "equipment",
+          "reason": "supported",
+          "quote": "设备借用期限最长7天",
+          "url": "mock://ops/equipment"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用最长3天吗",
+          "gold": null,
+          "before": "equipment",
+          "id": null,
+          "reason": "number_mismatch"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用如何登记",
+          "gold": "equipment-info",
+          "before": "equipment-info",
+          "id": "equipment-info",
+          "reason": "supported",
+          "quote": "设备借用请到服务台登记",
+          "url": "mock://ops/equipment-info"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训申请费用上限多少",
+          "gold": null,
+          "before": "course",
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训申请费用上限3元吗",
+          "gold": null,
+          "before": "course",
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "会议室预订通过什么渠道",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "qa",
+          "day": "2026-04-01",
+          "question": "培训费报销上限多少",
+          "gold": null,
+          "before": "conflict-1",
+          "id": null,
+          "reason": "conflict"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训报销和设备借用上限是多少",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "unknown",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "empty_scope"
+        }
+      ]
+    }
+  ],
+  "bge-zh": [
+    {
+      "before": {
+        "positive": 5,
+        "correct": 5,
+        "negative": 3,
+        "refused": 2
+      },
+      "after": {
+        "positive": 5,
+        "correct": 5,
+        "negative": 3,
+        "refused": 3
+      },
+      "cases": [
+        {
+          "team": "hr",
+          "day": "2025-12-31",
+          "question": "培训申请提交给谁",
+          "gold": "hr-old",
+          "before": "hr-old",
+          "id": "hr-old",
+          "reason": "supported",
+          "quote": "培训申请提交给部门主管",
+          "url": "mock://hr/hr-old"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "培训申请提交给谁",
+          "gold": "hr-new",
+          "before": "hr-new",
+          "id": "hr-new",
+          "reason": "supported",
+          "quote": "培训申请提交给学习中心",
+          "url": "mock://hr/hr-new"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "培训申请提交给谁",
+          "gold": "it-course",
+          "before": "it-course",
+          "id": "it-course",
+          "reason": "supported",
+          "quote": "培训申请提交给技术教练",
+          "url": "mock://it/it-course"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "设备借用如何登记",
+          "gold": "it-device",
+          "before": "it-device",
+          "id": "it-device",
+          "reason": "supported",
+          "quote": "设备借用请到服务台登记",
+          "url": "mock://it/it-device"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "怎么预订会议室",
+          "gold": "hr-room",
+          "before": "hr-room",
+          "id": "hr-room",
+          "reason": "supported",
+          "quote": "会议室预订通过办公门户办理",
+          "url": "mock://hr/hr-room"
+        },
+        {
+          "team": "hr",
+          "day": "2026-01-01",
+          "question": "设备借用如何登记",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "怎么预订会议室",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "it",
+          "day": "2026-01-01",
+          "question": "培训申请费用上限多少",
+          "gold": null,
+          "before": "it-course",
+          "id": null,
+          "reason": "missing_evidence"
+        }
+      ]
+    },
+    {
+      "before": {
+        "positive": 6,
+        "correct": 6,
+        "negative": 10,
+        "refused": 6
+      },
+      "after": {
+        "positive": 6,
+        "correct": 6,
+        "negative": 10,
+        "refused": 10
+      },
+      "cases": [
+        {
+          "team": "sales",
+          "day": "2026-03-31",
+          "question": "培训费报销上限是多少",
+          "gold": "sale-cap",
+          "before": "sale-cap",
+          "id": "sale-cap",
+          "reason": "supported",
+          "quote": "培训费报销上限为300元",
+          "url": "mock://sales/sale-cap"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训费报销上限为500元吗",
+          "gold": "sale-updated",
+          "before": "sale-updated",
+          "id": "sale-updated",
+          "reason": "supported",
+          "quote": "培训费报销上限为500元",
+          "url": "mock://sales/sale-updated"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训费报销上限为300元吗",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "number_mismatch"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁",
+          "gold": "sale-how",
+          "before": "sale-how",
+          "id": "sale-how",
+          "reason": "supported",
+          "quote": "培训申请提交给培训组",
+          "url": "mock://sales/sale-how"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "会议室如何预订",
+          "gold": "sale-room",
+          "before": "sale-room",
+          "id": "sale-room",
+          "reason": "supported",
+          "quote": "会议室预订通过办公门户办理",
+          "url": "mock://sales/sale-room"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "会议室预订费用上限是多少",
+          "gold": null,
+          "before": "sale-room",
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "sales",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁，电话多少",
+          "gold": null,
+          "before": "sale-how",
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用期限最长几天",
+          "gold": "equipment",
+          "before": "equipment",
+          "id": "equipment",
+          "reason": "supported",
+          "quote": "设备借用期限最长7天",
+          "url": "mock://ops/equipment"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用最长3天吗",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "number_mismatch"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "设备借用如何登记",
+          "gold": "equipment-info",
+          "before": "equipment-info",
+          "id": "equipment-info",
+          "reason": "supported",
+          "quote": "设备借用请到服务台登记",
+          "url": "mock://ops/equipment-info"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训申请费用上限多少",
+          "gold": null,
+          "before": "course",
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训申请费用上限3元吗",
+          "gold": null,
+          "before": "course",
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "会议室预订通过什么渠道",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "missing_evidence"
+        },
+        {
+          "team": "qa",
+          "day": "2026-04-01",
+          "question": "培训费报销上限多少",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "conflict"
+        },
+        {
+          "team": "ops",
+          "day": "2026-04-01",
+          "question": "培训报销和设备借用上限是多少",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "unsupported_or_compound"
+        },
+        {
+          "team": "unknown",
+          "day": "2026-04-01",
+          "question": "培训申请提交给谁",
+          "gold": null,
+          "before": null,
+          "id": null,
+          "reason": "empty_scope"
+        }
+      ]
+    }
+  ]
+}
